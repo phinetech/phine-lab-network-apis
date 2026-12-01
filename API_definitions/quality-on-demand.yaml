@@ -171,11 +171,9 @@ paths:
                 summary: free5GC core (UE pool 10.0.0.0/24)
                 value:
                   device:
-                    phoneNumber: "+123456789"
-                    networkAccessIdentifier: "123456789@domain.com"
                     ipv4Address:
                       publicAddress: "10.0.0.1"
-                      privateAddress: "10.0.0.1"
+                      publicPort: 5070
                   applicationServer:
                     ipv4Address: "0.0.0.0/0"
                   devicePorts:
@@ -454,6 +452,22 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/RetrieveSessionsInput"
+            # Same UE addresses as the POST /sessions examples
+            examples:
+              free5GC QoD deployment:
+                summary: free5GC core (UE pool 10.0.0.0/24)
+                value:
+                  device:
+                    ipv4Address:
+                      publicAddress: "10.0.0.1"
+                      publicPort: 5070
+              Mini QoS with phine.af deployment:
+                summary: OAI mini QoS core (UE 12.1.1.2)
+                value:
+                  device:
+                    ipv4Address:
+                      publicAddress: "12.1.1.2"
+                      publicPort: 5000
         required: true
       responses:
         "200":
