@@ -163,20 +163,42 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/CreateSession"
-            example:
-              device:
-                phoneNumber: "+123456789"
-                networkAccessIdentifier: "123456789@domain.com"
-                ipv4Address:
-                  publicAddress: "10.0.0.1"
-                  privateAddress: "10.0.0.1"
-              applicationServer:
-                ipv4Address: "0.0.0.0/0"
-              devicePorts:
-                ports:
-                  - 5070
-              qosProfile: "premium"
-              duration: 3600
+            # One example per phine.lab QoD deployment: the UE address differs
+            # between them, and phine.af binds the session to the UE by that
+            # address. Swagger UI shows a dropdown to pick the example.
+            examples:
+              free5GC QoD deployment:
+                summary: free5GC core (UE pool 10.0.0.0/24)
+                value:
+                  device:
+                    ipv4Address:
+                      publicAddress: "10.0.0.1"
+                      publicPort: 5070
+                  applicationServer:
+                    ipv4Address: "0.0.0.0/0"
+                  devicePorts:
+                    ports:
+                      - 5070
+                  qosProfile: "premium"
+                  duration: 3600
+              Mini QoS with phine.af deployment:
+                summary: OAI mini QoS core (UE 12.1.1.2), as in the oai-cn5g-fed tutorial
+                description: |
+                  The request of the oai-cn5g-fed tutorial `DEPLOY_SA5G_MINI_QOS_WITH_AF.md`:
+                  the UE is identified by its IPv4 address only, and the QoS applies to
+                  one device port (5000) towards any application server.
+                value:
+                  device:
+                    ipv4Address:
+                      publicAddress: "12.1.1.2"
+                      publicPort: 5000
+                  applicationServer:
+                    ipv4Address: "0.0.0.0/0"
+                  devicePorts:
+                    ports:
+                      - 5000
+                  qosProfile: "premium"
+                  duration: 3600
         required: true
       callbacks:
         notifications:
@@ -233,6 +255,8 @@ paths:
                   $ref: "#/components/examples/SESSION_CREATION_EXAMPLE"
                 Successful Session Creation With Device Disambiguation:
                   $ref: "#/components/examples/SESSION_CREATION_EXAMPLE_WITH_DEVICE_RESPONSE"
+                Successful Session Creation (Mini QoS with phine.af):
+                  $ref: "#/components/examples/SESSION_CREATION_EXAMPLE_MINI_QOS"
         "400":
           $ref: "#/components/responses/CreateSessionBadRequest400"
         "401":
@@ -428,6 +452,22 @@ paths:
           application/json:
             schema:
               $ref: "#/components/schemas/RetrieveSessionsInput"
+            # Same UE addresses as the POST /sessions examples
+            examples:
+              free5GC QoD deployment:
+                summary: free5GC core (UE pool 10.0.0.0/24)
+                value:
+                  device:
+                    ipv4Address:
+                      publicAddress: "10.0.0.1"
+                      publicPort: 5070
+              Mini QoS with phine.af deployment:
+                summary: OAI mini QoS core (UE 12.1.1.2)
+                value:
+                  device:
+                    ipv4Address:
+                      publicAddress: "12.1.1.2"
+                      publicPort: 5000
         required: true
       responses:
         "200":
@@ -1511,6 +1551,20 @@ components:
           ports:
             - 5060
             - 5070
+        qosProfile: "premium"
+        duration: 3600
+        qosStatus: "REQUESTED"
+
+    SESSION_CREATION_EXAMPLE_MINI_QOS:
+      summary: Successful session creation in the Mini QoS with phine.af deployment
+      description: Response of phine.af to the oai-cn5g-fed tutorial request (UE 12.1.1.2, port 5000)
+      value:
+        sessionId: "98110750-ddaf-43a3-5c83-cfa40f0823f5"
+        applicationServer:
+          ipv4Address: "0.0.0.0/0"
+        devicePorts:
+          ports:
+            - 5000
         qosProfile: "premium"
         duration: 3600
         qosStatus: "REQUESTED"
